@@ -10,6 +10,7 @@
 
 <?php
 include '../menu/koneksi.php';
+require_once __DIR__ . '/../../middleware/auth.php';
 
 $tgl_awal = mysqli_real_escape_string($conn, $_GET['tgl_awal']);
 $tgl_akhir = mysqli_real_escape_string($conn, $_GET['tgl_akhir']);

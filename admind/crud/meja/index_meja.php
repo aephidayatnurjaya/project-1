@@ -1,3 +1,7 @@
+<?php
+include 'koneksi.php';
+require_once __DIR__ . '/../../middleware/auth.php';
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -251,7 +255,6 @@
 <body>
 
 <?php
-include 'koneksi.php';
 $data = mysqli_query($conn, "SELECT * FROM meja ORDER BY nomor_meja ASC");
 ?>
 

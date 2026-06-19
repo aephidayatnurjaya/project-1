@@ -1,6 +1,7 @@
 <?php
 session_start();
 include "koneksi.php";
+require_once __DIR__ . '/../middleware/auth.php';
 
 if (!isset($_SESSION['id_users'])) {
     header("Location: ../../login/index.php");

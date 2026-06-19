@@ -1,5 +1,6 @@
 <?php
 include "koneksi.php";
+require_once __DIR__ . '/../../middleware/auth.php';
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -335,6 +336,69 @@ include "koneksi.php";
         }
 
         /* ========================= INVOICE ========================= */
+ @media print {
+
+    /* Hilangkan elemen yang tidak perlu */
+    .modal-header-premium,
+    .modal-footer,
+    .btn-invoice,
+    .btn-print,
+    #section_preorder,
+    #section_delivery,
+    #section_qris,
+    .detail-card:not(#section_invoice) {
+        display: none !important;
+    }
+
+    /* Hilangkan background gelap modal */
+    .modal-detail {
+        background: white !important;
+    }
+
+    .modal-detail-content {
+        position: static !important;
+        overflow: visible !important;
+        max-height: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        background: white !important;
+    }
+
+    /* Area invoice */
+    #invoiceContainer {
+        display: block !important;
+        width: 80mm !important;
+        margin: 0 auto !important;
+    }
+
+    @page {
+        size: 80mm auto;
+        margin: 0;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        background: white;
+    }
+}
+
+@media print {
+
+    @page {
+        size: 80mm auto;
+        margin: 0;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    #invoiceContainer {
+        width: 80mm;
+    }
+}
         .btn-invoice,
         .btn-print {
             padding:10px 15px; border:none; border-radius:10px;
@@ -1280,17 +1344,60 @@ async function previewInvoice() {
         showToast("Error invoice: cek console", "error");
     }
 }
-
 function printInvoice() {
-    let container = document.getElementById("invoiceContainer");
-    if (!container || !container.innerHTML.trim()) { alert("Silakan preview invoice dulu"); return; }
-    let w = window.open("", "", "width=400,height=600");
-    w.document.write(`<html><head><title>Print Invoice</title>
-        <style>body{font-family:Arial;padding:20px;}</style></head>
-        <body onload="window.print()">${container.innerHTML}</body></html>`);
-    w.document.close();
-}
+    const container = document.getElementById("invoiceContainer");
 
+    if (!container || !container.innerHTML.trim()) {
+        alert("Silakan preview invoice dulu");
+        return;
+    }
+
+    const printFrame = document.createElement("iframe");
+    printFrame.style.position = "absolute";
+    printFrame.style.width = "0";
+    printFrame.style.height = "0";
+    printFrame.style.border = "0";
+
+    document.body.appendChild(printFrame);
+
+    const doc = printFrame.contentWindow.document;
+
+    doc.open();
+    doc.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Invoice</title>
+            <style>
+                @page {
+                    size: 80mm auto;
+                    margin: 0;
+                }
+
+                body {
+                    margin: 0;
+                    padding: 10px;
+                    font-family: Arial, sans-serif;
+                    background: #fff;
+                }
+            </style>
+        </head>
+        <body>
+            ${container.innerHTML}
+        </body>
+        </html>
+    `);
+    doc.close();
+
+    setTimeout(() => {
+        printFrame.contentWindow.focus();
+        printFrame.contentWindow.print();
+
+        setTimeout(() => {
+            document.body.removeChild(printFrame);
+        }, 1000);
+    }, 300);
+}
 function downloadInvoicePDF() {
     let container = document.getElementById("invoiceContainer");
     if (!container || !container.innerHTML.trim()) { alert("Silakan preview invoice dulu"); return; }

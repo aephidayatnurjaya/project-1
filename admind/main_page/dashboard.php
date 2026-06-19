@@ -1,6 +1,6 @@
 <?php
 include "koneksi.php";
-
+require_once __DIR__ . '/../middleware/auth.php';
 // Query pesanan
 
 $qPesananHariIni = mysqli_query(

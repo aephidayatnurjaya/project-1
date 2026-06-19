@@ -1,6 +1,7 @@
 
 <?php
 include "koneksi.php";
+require_once __DIR__ . '/../../middleware/auth.php';
 
 $perPage = 10;
 $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;

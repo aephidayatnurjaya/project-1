@@ -1,4 +1,8 @@
 
+<?php
+include '../menu/koneksi.php';
+require_once __DIR__ . '/../../middleware/auth.php';
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -309,9 +313,8 @@ tbody tr:hover{
 
 </head>
 <body>
-
 <?php
-include '../menu/koneksi.php';
+
 
 $halaman = "kategori";
 

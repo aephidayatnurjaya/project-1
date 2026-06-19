@@ -1,4 +1,5 @@
 <?php include 'koneksi.php'; 
+require_once __DIR__ . '/../../middleware/auth.php';
 // Logika card
 
 $qTotalMenu = mysqli_query($conn, "SELECT COUNT(*) as total FROM menu");

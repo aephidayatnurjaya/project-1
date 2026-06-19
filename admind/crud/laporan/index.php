@@ -1,4 +1,5 @@
 <?php include '../menu/koneksi.php';
+require_once __DIR__ . '/../../middleware/auth.php';
 
     $qPendapatan = mysqli_query($conn, "
     SELECT SUM(total_harga) as total

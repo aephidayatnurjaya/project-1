@@ -39,6 +39,13 @@
                 <span>Pesanan</span>
             </a>
             </li>
+
+            <li class="<?= ($halaman == 'meja') ? 'active' : '' ?>">
+            <a href="/Project1/admind/crud/meja/index_meja.php">
+                <i data-feather="shopping-bag"></i>
+                <span>Meja</span>
+            </a>
+            </li>
     
             <li class="<?= ($halaman == 'laporan') ? 'active' : '' ?>">
             <a href="/Project1/admind/crud/laporan/index.php">

@@ -78,24 +78,24 @@ echo json_encode([
     "status" => "success",
     "data" => [
         "pesanan" => [
-            "id"              => $pesanan['id_pesanan'],
-            "nomor_pesanan"   => $pesanan['nomor_pesanan'],
-            "nama_pelanggan"  => $pesanan['nama_pelanggan'],
-            "no_hp"           => $pesanan['no_hp'], // tambah ini
-            "tanggal"         => $pesanan['tanggal'],
-            "tipe_pesanan"    => $pesanan['jenis_pesanan'],
-            "metode"          => $pesanan['metode_pembayaran'],
-            "total"           => $pesanan['total_harga'],
-            "meja"            => $pesanan['id_meja'],
-            "alamat"          => $pesanan['alamat'],
-            "ongkir"          => $pesanan['ongkir'],
-            "status"          => $pesanan['status_pesanan'],
-            "bukti"           => $pesanan['bukti_pembayaran'],
-            "uang_diterima"   => $pesanan['uang_diterima'],
-
-            "latitude"        => $pesanan['latitude'] ?? null,
-            "longitude"       => $pesanan['longitude'] ?? null
-        ],
+    "id"              => $pesanan['id_pesanan'],
+    "nomor_pesanan"   => $pesanan['nomor_pesanan'],
+    "nama_pelanggan"  => $pesanan['nama_pelanggan'],
+    "no_hp"           => $pesanan['no_hp'],
+    "tanggal"         => $pesanan['tanggal'],
+    "tipe_pesanan"    => $pesanan['jenis_pesanan'],
+    "metode"          => $pesanan['metode_pembayaran'],
+    "total"           => $pesanan['total_harga'],
+    "meja"            => $pesanan['id_meja'],
+    "alamat"          => $pesanan['alamat'],
+    "ongkir"          => $pesanan['ongkir'],
+    "status"          => $pesanan['status_pesanan'],
+    "bukti"           => $pesanan['bukti_pembayaran'],
+    "uang_diterima"   => $pesanan['uang_diterima'],
+    "latitude"        => $pesanan['latitude'] ?? null,
+    "longitude"       => $pesanan['longitude'] ?? null, // tambah ini
+    "jam_preorder"     => $pesanan['jam_preorder'] ?? null        // tambah ini
+],
 
         "items" => $items
     ]

@@ -2,7 +2,7 @@
 <?php
 include "koneksi.php";
 
-$perPage = 2;
+$perPage = 10;
 $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
 
 /* 1. hitung total data */

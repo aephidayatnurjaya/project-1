@@ -60,20 +60,36 @@ $is_logged_in = (isset($_SESSION['role']) && $_SESSION['role'] == 'pelanggan');
       </p>
 
       <div class="hero-btn">
-        <a href="pelanggan/menu.php?jenis=dinein" class="btn btn-dayin">
-            🍽️ Dine In
-        </a>
+            <a href="pelanggan/menu.php?jenis=dinein" class="btn btn-dayin">
+                🍽️ Dine In
+            </a>
 
-        <?php if ($is_logged_in): ?>
-          <a href="pelanggan/menu.php?jenis=delivery" class="btn btn-delivery">
-              🛵 Delivery
-          </a>
-        <?php else: ?>
-          <a href="login/index.php?pesan=wajib_login" class="btn btn-delivery" onclick="return alertWajibLogin();">
-              🛵 Delivery
-          </a>
-        <?php endif; ?>
-      </div>
+            <?php if ($is_logged_in): ?>
+                
+                <a href="pelanggan/menu.php?jenis=delivery" class="btn btn-delivery">
+                    🛵 Delivery
+                </a>
+
+                <a href="pelanggan/menu.php?jenis=preorder" class="btn btn-preorder">
+                    📅 Pre Order
+                </a>
+
+            <?php else: ?>
+
+                <a href="login/index.php?pesan=wajib_login"
+                  class="btn btn-delivery"
+                  onclick="return alertWajibLogin();">
+                    🛵 Delivery
+                </a>
+
+                <a href="login/index.php?pesan=wajib_login"
+                  class="btn btn-preorder"
+                  onclick="return alertWajibLogin();">
+                    📅 Pre Order
+                </a>
+
+            <?php endif; ?>
+        </div>
     </div>
 
     <div class="hero-image">

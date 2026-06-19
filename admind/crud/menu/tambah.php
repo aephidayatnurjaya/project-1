@@ -31,8 +31,9 @@ if (isset($_POST['submit'])) {
     move_uploaded_file($tmp, $folder . $nama_gambar);
 
     // Query diperbaiki untuk memasukkan deskripsi_menu
-    $insert = "INSERT INTO menu (nama_menu, id_kategori_menu, harga, gambar, id_users, deskripsi_menu) 
-               VALUES ('$nama_menu', '$id_kategori', '$harga', '$nama_gambar', '$id_users', '$deskripsi')";
+    // Ganti 'id_users' menjadi 'id_admin' agar sesuai dengan struktur database Anda
+$insert = "INSERT INTO menu (nama_menu, id_kategori_menu, harga, gambar, id_admin, deskripsi_menu) 
+           VALUES ('$nama_menu', '$id_kategori', '$harga', '$nama_gambar', '$id_users', '$deskripsi')";
     
     if (mysqli_query($conn, $insert)) {
         header("Location: index_admin.php");

@@ -315,7 +315,7 @@ include '../menu/koneksi.php';
 
 $halaman = "kategori";
 
-$perPage = 2;
+$perPage = 10;
 $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
 
 $totalData = mysqli_fetch_assoc(mysqli_query($conn, "

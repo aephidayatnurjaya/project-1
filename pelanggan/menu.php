@@ -8,27 +8,42 @@ session_start();
 include "koneksi.php";
 
 if (isset($_GET['jenis'])) {
-    if ($_GET['jenis'] === 'delivery') {
-        $_SESSION['jenis_pesanan'] = 'delivery';
-        $_SESSION['no_meja'] = null; // Hapus nomor meja karena delivery
-    } else if ($_GET['jenis'] === 'dinein') {
+
+    // Delivery dan Preorder diperlakukan sama
+    if (
+        $_GET['jenis'] === 'delivery' ||
+        $_GET['jenis'] === 'preorder'
+    ) {
+
+        $_SESSION['jenis_pesanan'] = $_GET['jenis'];
+        $_SESSION['no_meja'] = null;
+
+    } 
+    else if ($_GET['jenis'] === 'dinein') {
+
         $_SESSION['jenis_pesanan'] = 'dinein';
+
     }
 }
 
 /* =========================
    SIMPAN NOMOR MEJA DARI QR
    ========================= */
-if (isset($_GET['meja']) && $_GET['meja'] != '') {
-
+if (isset($_GET['meja'])) {
     $id_meja_input = mysqli_real_escape_string($conn, $_GET['meja']);
-
-    $cek_meja = mysqli_query($conn, "SELECT * FROM meja WHERE id_meja = '$id_meja_input'");
+    
+    // Cek berdasarkan nomor_meja, bukan id_meja (primary key)
+    $cek_meja = mysqli_query($conn, "SELECT id_meja FROM meja WHERE nomor_meja = '$id_meja_input'");
 
     if (mysqli_num_rows($cek_meja) > 0) {
-        $_SESSION['no_meja'] = $id_meja_input;
+        $row_meja = mysqli_fetch_assoc($cek_meja);
+        $_SESSION['no_meja'] = $row_meja['id_meja']; // simpan id_meja aslinya (13, 14, dst), bukan nomor_meja
     } else {
-        echo "<script>alert('Nomor meja tidak valid!');</script>";
+        echo "<script>
+                alert('Nomor meja tidak valid!');
+                window.location.href = 'menu.php?jenis=dinein';
+              </script>";
+        exit;
     }
 }
 
@@ -161,7 +176,10 @@ if(isset($_SESSION['keranjang'])){
 
 <?php if(
     isset($_SESSION['jenis_pesanan']) &&
-    $_SESSION['jenis_pesanan'] == 'delivery'
+    (
+        $_SESSION['jenis_pesanan'] == 'delivery' ||
+        $_SESSION['jenis_pesanan'] == 'preorder'
+    )
 ) { ?>
 
 <h2 class="main-title">
@@ -170,7 +188,13 @@ if(isset($_SESSION['keranjang'])){
 </h2>
 
 <p class="sub-title">
+
+<?php if($_SESSION['jenis_pesanan']=='preorder'){ ?>
+    Silahkan memilih menu untuk Pre Order
+<?php } else { ?>
     Silahkan memilih pesanan Anda
+<?php } ?>
+
 </p>
 
 <?php } else { ?>

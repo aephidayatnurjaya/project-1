@@ -234,6 +234,46 @@ $jenis_pesanan = isset($_SESSION['jenis_pesanan']) ? $_SESSION['jenis_pesanan'] 
             font-size: 13px;
             font-weight: bold;
         }
+
+        /* --- STYLE SELECT JAM PREORDER --- */
+        .select-jam {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #333;
+            background: #fff;
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238b1e2d' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+        }
+        .select-jam:focus {
+            outline: none;
+            border-color: #8b1e2d;
+            box-shadow: 0 0 0 2px rgba(139,30,45,0.1);
+        }
+
+        /* Info tanggal preorder hari ini */
+        .info-tanggal-hari-ini {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            background: #fff8e1;
+            border: 1px solid #ffe082;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #795548;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+        .info-tanggal-hari-ini i {
+            color: #f57c00;
+        }
     </style>
 </head>
 <body>
@@ -317,7 +357,11 @@ $jenis_pesanan = isset($_SESSION['jenis_pesanan']) ? $_SESSION['jenis_pesanan'] 
                 <span>Detail Pemesan</span>
             </div>
 
-            <?php if ($no_meja && $jenis_pesanan !== 'delivery'): ?>
+            <?php if (
+                $no_meja &&
+                $jenis_pesanan !== 'delivery' &&
+                $jenis_pesanan !== 'preorder'
+            ): ?>
             <div class="input-group">
                 <label>Nomor Meja</label>
                 <input 
@@ -331,142 +375,215 @@ $jenis_pesanan = isset($_SESSION['jenis_pesanan']) ? $_SESSION['jenis_pesanan'] 
 
             <div class="input-group">
                 <label>Nama Lengkap</label>
-                <input type="text" name="nama" required placeholder="Masukkan nama Anda">
+                <input
+                    type="text"
+                    name="nama"
+                    required
+                    placeholder="Masukkan nama Anda">
             </div>
-      
-<?php if ($jenis_pesanan === 'delivery'): ?>
 
-<div class="input-group">
-    <label>No HP</label>
-    <input
-        type="tel"
-        name="no_hp"
-        required
-        placeholder="Masukan no hp">
-</div>
+            <!-- KHUSUS PREORDER -->
+            <?php if($jenis_pesanan === 'preorder'): ?>
 
-<div class="input-group" style="margin-top:15px;">
-    <label>
-        <i class="fa-solid fa-map-marker-alt" style="color:#8b1e2d;"></i>
-        Alamat Pengiriman Lengkap
-    </label>
-
-    <button
-        type="button"
-        id="btn_gps"
-        class="btn-gps-style"
-        onclick="getLokasiGPS()">
-        <i class="fa-solid fa-location-crosshairs"></i>
-        Gunakan Lokasi GPS Saya
-    </button>
-
-    <textarea
-        name="alamat"
-        required
-        rows="3"
-        placeholder="Ketik detail alamat..."></textarea>
-
-    <div id="jarak_badge" class="jarak-info-badge">
-        Jarak ke toko: Hitung...
-    </div>
-
-    <input type="hidden" id="latitude" name="latitude">
-    <input type="hidden" id="longitude" name="longitude">
-
-    <div id="map"></div>
-
-</div>
-
-<?php endif; ?>
-        </div>
-
-       <div class="payment-box">
-
-    <div class="title">
-        <i class="fa-solid fa-credit-card"></i>
-        <span>Metode Pembayaran</span>
-    </div>
-
-   <?php if ($jenis_pesanan === 'delivery'): ?>
-
-    <input
-        type="hidden"
-        name="metode_pembayaran"
-        value="QRIS">
-
-    <div class="payment-options">
-        <div class="payment-option">
-            <div class="payment-label">
-                <i class="fa-solid fa-qrcode"></i>
-                <span>QRIS</span>
+            <div class="input-group">
+                <label>No HP</label>
+                <input
+                    type="tel"
+                    name="no_hp"
+                    required
+                    placeholder="Masukkan nomor HP">
             </div>
-        </div>
-    </div>
 
-    <div
-        id="qris_box"
-        class="qris-container"
-        style="display:block;">
+            <?php
+                // Generate tanggal hari ini untuk dikirim ke proses_checkout
+                $tanggal_hari_ini = date('Y-m-d');
+                $label_hari_ini   = date('d F Y'); // contoh: 19 Juni 2025
 
-        <p style="font-weight: bold; margin-bottom: 5px; color: #333;">
-            Silahkan Scan QRIS SagalaLada:
-        </p>
+                // Generate opsi jam: 11:00 s/d 20:00, interval 30 menit
+                $jam_options = [];
+                $start = strtotime('11:00');
+                $end   = strtotime('20:00');
+                for ($t = $start; $t <= $end; $t += 30 * 60) {
+                    $jam_options[] = date('H:i', $t);
+                }
 
-        <img src="../bahan/csan-qr-a.jpg" alt="QRIS SagalaLada">
+                // Jam sekarang — untuk filter jam yang sudah lewat jika hari ini
+                $jam_sekarang = date('H:i');
+            ?>
 
-        <div class="upload-bukti-wrapper">
-            <label for="bukti_pembayaran">
-                <i class="fa-solid fa-cloud-arrow-up"></i>
-                Upload Bukti Pembayaran:
-            </label>
+            <!-- Tanggal otomatis hari ini, disimpan hidden -->
+            <input type="hidden" name="tanggal_preorder" value="<?= $tanggal_hari_ini; ?>">
 
+            <div class="input-group">
+                <label>
+                    <i class="fa-solid fa-clock" style="color:#8b1e2d;"></i>
+                    Jam Pengambilan (Hari Ini)
+                </label>
+
+                <div class="info-tanggal-hari-ini">
+                    <i class="fa-solid fa-calendar-day"></i>
+                    Pre-order untuk hari ini: <strong><?= $label_hari_ini; ?></strong>
+                </div>
+
+                <select name="jam_preorder" class="select-jam" required>
+                    <option value="" disabled selected>-- Pilih Jam Pengambilan --</option>
+                    <?php foreach ($jam_options as $jam): ?>
+                        <?php
+                            // Nonaktifkan jam yang sudah lewat + buffer 30 menit ke depan
+                            $batas_waktu = date('H:i', strtotime('+30 minutes'));
+                            $disabled    = ($jam <= $batas_waktu) ? 'disabled' : '';
+                        ?>
+                        <option value="<?= $jam; ?>" <?= $disabled; ?>>
+                            <?= $jam; ?> WIB
+                            <?= $disabled ? '(Sudah Lewat)' : ''; ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+
+                <small style="color:#888; font-size:11px; margin-top:5px; display:block;">
+                    * Pilihan jam tersedia dari 11:00 – 20:00 WIB. Jam yang sudah lewat tidak dapat dipilih.
+                </small>
+            </div>
+
+            <?php endif; ?>
+
+            <!-- KHUSUS DELIVERY -->
+            <?php if ($jenis_pesanan === 'delivery'): ?>
+
+            <div class="input-group">
+                <label>No HP</label>
+                <input
+                    type="tel"
+                    name="no_hp"
+                    required
+                    placeholder="Masukkan no hp">
+            </div>
+
+            <div class="input-group" style="margin-top:15px;">
+                <label>
+                    <i class="fa-solid fa-map-marker-alt" style="color:#8b1e2d;"></i>
+                    Alamat Pengiriman Lengkap
+                </label>
+
+                <button
+                    type="button"
+                    id="btn_gps"
+                    class="btn-gps-style"
+                    onclick="getLokasiGPS()">
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                    Gunakan Lokasi GPS Saya
+                </button>
+
+                <textarea
+                    name="alamat"
+                    required
+                    rows="3"
+                    placeholder="Ketik detail alamat..."></textarea>
+
+                <div id="jarak_badge" class="jarak-info-badge">
+                    Jarak ke toko: Hitung...
+                </div>
+
+                <input type="hidden" id="latitude" name="latitude">
+                <input type="hidden" id="longitude" name="longitude">
+
+                <div id="map"></div>
+
+            </div>
+
+            <?php endif; ?>
+
+        </div> <!-- /address-box -->
+
+        <div class="payment-box">
+
+            <div class="title">
+                <i class="fa-solid fa-credit-card"></i>
+                <span>Metode Pembayaran</span>
+            </div>
+
+            <?php if ($jenis_pesanan === 'delivery' || $jenis_pesanan === 'preorder'): ?>
+
+            <!-- DELIVERY & PREORDER: WAJIB QRIS, TANPA PILIHAN LAIN -->
             <input
-                type="file"
-                id="bukti_pembayaran"
-                name="bukti_pembayaran"
-                accept="image/*"
-                required>
+                type="hidden"
+                name="metode_pembayaran"
+                value="QRIS">
 
-            <small style="color: #c62828; display: block; margin-top: 5px; font-size: 11px;">
-                * Format gambar (.jpg, .jpeg, .png) wajib dilampirkan
-            </small>
-        </div>
-    </div>
-
-<?php else: ?>
-        <!-- KODE DINE IN LAMA -->
-        <div class="payment-options">
-
-            <div class="payment-option">
-                <input type="radio"
-                       id="bayar_kasir"
-                       name="metode_pembayaran"
-                       value="Kasir"
-                       checked
-                       required>
-
-                <label for="bayar_kasir" class="payment-label">
-                    <i class="fa-solid fa-money-bill-wave"></i>
-                    <span>Bayar di Kasir</span>
-                </label>
+            <div class="payment-options">
+                <div class="payment-option">
+                    <div class="payment-label">
+                        <i class="fa-solid fa-qrcode"></i>
+                        <span>QRIS</span>
+                    </div>
+                </div>
             </div>
 
-            <div class="payment-option">
-                <input type="radio"
-                       id="bayar_qris"
-                       name="metode_pembayaran"
-                       value="QRIS"
-                       required>
+            <div
+                id="qris_box"
+                class="qris-container"
+                style="display:block;">
 
-                <label for="bayar_qris" class="payment-label">
-                    <i class="fa-solid fa-qrcode"></i>
-                    <span>QRIS</span>
-                </label>
+                <p style="font-weight: bold; margin-bottom: 5px; color: #333;">
+                    Silahkan Scan QRIS SagalaLada:
+                </p>
+
+                <img src="../bahan/csan-qr-a.jpg" alt="QRIS SagalaLada">
+
+                <div class="upload-bukti-wrapper">
+                    <label for="bukti_pembayaran">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        Upload Bukti Pembayaran:
+                    </label>
+
+                    <input
+                        type="file"
+                        id="bukti_pembayaran"
+                        name="bukti_pembayaran"
+                        accept="image/*"
+                        required>
+
+                    <small style="color: #c62828; display: block; margin-top: 5px; font-size: 11px;">
+                        * Format gambar (.jpg, .jpeg, .png) wajib dilampirkan
+                    </small>
+                </div>
             </div>
 
-        </div>
+            <?php else: ?>
 
-        <div id="qris_box" class="qris-container">
+            <!-- KODE DINE IN -->
+            <div class="payment-options">
+
+                <div class="payment-option">
+                    <input type="radio"
+                           id="bayar_kasir"
+                           name="metode_pembayaran"
+                           value="Kasir"
+                           checked
+                           required>
+
+                    <label for="bayar_kasir" class="payment-label">
+                        <i class="fa-solid fa-money-bill-wave"></i>
+                        <span>Bayar di Kasir</span>
+                    </label>
+                </div>
+
+                <div class="payment-option">
+                    <input type="radio"
+                           id="bayar_qris"
+                           name="metode_pembayaran"
+                           value="QRIS"
+                           required>
+
+                    <label for="bayar_qris" class="payment-label">
+                        <i class="fa-solid fa-qrcode"></i>
+                        <span>QRIS</span>
+                    </label>
+                </div>
+
+            </div>
+
+            <div id="qris_box" class="qris-container">
                 <p style="font-weight: bold; margin-bottom: 5px; color: #333;">Silahkan Scan QRIS SagalaLada:</p>
                 <img src="../bahan/csan-qr-a.jpg" alt="QRIS SagalaLada">
                 
@@ -477,10 +594,11 @@ $jenis_pesanan = isset($_SESSION['jenis_pesanan']) ? $_SESSION['jenis_pesanan'] 
                 </div>
             </div>
 
-    <?php endif; ?>
+            <?php endif; ?>
 
-</div>
-    </div>
+        </div> <!-- /payment-box -->
+
+    </div> <!-- /checkout-left -->
 
     <div class="checkout-right">
         <div class="summary-card">
@@ -521,23 +639,23 @@ $jenis_pesanan = isset($_SESSION['jenis_pesanan']) ? $_SESSION['jenis_pesanan'] 
 const totalPesananMenu = <?= $total_bayar; ?>;
 const jenisPesanan = '<?= $jenis_pesanan; ?>';
 
-// KOORDINAT UTAMA TOKO/RESTO SAGALALADA (Silakan ganti sesuai Lat & Lng toko Anda sebenarnya)
+// KOORDINAT UTAMA TOKO/RESTO SAGALALADA
 const restoLat = -6.57424915166697;
 const restoLng = 107.76943239922228;
 
-// TARIF ONGKIR PER KILOMETER (Contoh: Rp 2.500 per km)
+// TARIF ONGKIR PER KILOMETER
 const tarifPerKm = 1000;
 
 // Rumus Haversine untuk kalkulasi jarak koordinat bumi
 function hitungJarakHaversine(lat1, lon1, lat2, lon2) {
-    const R = 6371; // Radius bumi dalam kilometer
+    const R = 6371;
     const dLat = (lat2 - lat1) * Math.PI / 180;
     const dLon = (lon2 - lon1) * Math.PI / 180;
     const a = 
         Math.sin(dLat/2) * Math.sin(dLat/2) +
         Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon/2) * Math.sin(dLon/2);
     const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
-    return R * c; // Hasil dalam Kilometer
+    return R * c;
 }
 
 // Fungsi memformat angka ke mata uang Rupiah
@@ -552,96 +670,75 @@ document.addEventListener("DOMContentLoaded", function() {
     const inputBukti = document.getElementById('bukti_pembayaran');
 
     function toggleQrisBox() {
-
-    if (jenisPesanan === "delivery") {
-        qrisBox.style.display = 'block';
-
-        if (inputBukti) {
-            inputBukti.setAttribute('required', 'required');
+        // DELIVERY & PREORDER: selalu QRIS, box selalu tampil & wajib upload bukti
+        if (jenisPesanan === "delivery" || jenisPesanan === "preorder") {
+            qrisBox.style.display = 'block';
+            if (inputBukti) {
+                inputBukti.setAttribute('required', 'required');
+            }
+            return;
         }
 
-        return;
-    }
+        const selectedPayment = document.querySelector('input[name="metode_pembayaran"]:checked');
 
-    const selectedPayment = document.querySelector(
-        'input[name="metode_pembayaran"]:checked'
-    );
-
-    if (selectedPayment && selectedPayment.value === 'QRIS') {
-
-        qrisBox.style.display = 'block';
-
-        if (inputBukti) {
-            inputBukti.setAttribute('required', 'required');
-        }
-
-    } else {
-
-        qrisBox.style.display = 'none';
-
-        if (inputBukti) {
-            inputBukti.removeAttribute('required');
-            inputBukti.value = "";
+        if (selectedPayment && selectedPayment.value === 'QRIS') {
+            qrisBox.style.display = 'block';
+            if (inputBukti) {
+                inputBukti.setAttribute('required', 'required');
+            }
+        } else {
+            qrisBox.style.display = 'none';
+            if (inputBukti) {
+                inputBukti.removeAttribute('required');
+                inputBukti.value = "";
+            }
         }
     }
-}
 
     if (paymentRadios.length > 0) {
-    paymentRadios.forEach(radio => {
-        radio.addEventListener('change', toggleQrisBox);
-    });
-}
+        paymentRadios.forEach(radio => {
+            radio.addEventListener('change', toggleQrisBox);
+        });
+    }
     toggleQrisBox();
 
     // LOGIK PETA & HITUNG ONGKIR OTOMATIS
     const mapDiv = document.getElementById('map');
     if (mapDiv && jenisPesanan === 'delivery') {
         
-        // Render Peta awal berpusat di lokasi Toko
         const map = L.map('map').setView([restoLat, restoLng], 14);
 
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '© OpenStreetMap'
         }).addTo(map);
 
-        // Tambahkan marker Toko (Opsional sebagai pembanding)
         L.marker([restoLat, restoLng]).addTo(map).bindPopup('<b>Toko SagalaLada</b>').openPopup();
 
-        // Marker Rumah Pembeli (Bisa digeser)
         const markerKurir = L.marker([restoLat, restoLng], { draggable: true }).addTo(map);
 
         function updateOngkirDanKoordinat(lat, lng) {
-            // 1. Simpan koordinat ke input hidden
             document.getElementById('latitude').value = lat;
             document.getElementById('longitude').value = lng;
 
-            // 2. Hitung jarak dari toko ke titik koordinat baru rumah pembeli
             const jarakKm = hitungJarakHaversine(restoLat, restoLng, lat, lng);
             
-            // Bulatkan 1 angka di belakang koma untuk kenyamanan display pembeli
             document.getElementById('jarak_badge').innerText = `Jarak ke toko: ${jarakKm.toFixed(1)} Km`;
 
-            // 3. Kalkulasi harga ongkir (Jarak x Tarif)
-            // Anda bisa mengatur ongkir minimum di sini jika diperlukan, misal: Math.max(5000, jarakKm * tarifPerKm)
             const totalOngkir = Math.round(jarakKm * tarifPerKm);
             const totalKeseluruhan = totalPesananMenu + totalOngkir;
 
-            // 4. Update element HTML Ringkasan Belanja
             document.getElementById('input_ongkir').value = totalOngkir;
             document.getElementById('tampil_ongkir').innerText = formatRupiah(totalOngkir);
             document.getElementById('tampil_total').innerText = formatRupiah(totalKeseluruhan);
         }
 
-        // Jalankan kalkulasi setiap penanda digeser manual oleh pelanggan
         markerKurir.on('dragend', function(e) {
             const position = markerKurir.getLatLng();
             updateOngkirDanKoordinat(position.lat, position.lng);
         });
 
-        // Inisialisasi hitungan awal pertama kali buka page
         updateOngkirDanKoordinat(restoLat, restoLng);
 
-        // Ambil Lokasi Otomatis lewat GPS HP/Device pembeli
         window.getLokasiGPS = function() {
             const btn = document.getElementById('btn_gps');
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Membaca GPS Anda...';
@@ -651,11 +748,9 @@ document.addEventListener("DOMContentLoaded", function() {
                     const customerLat = position.coords.latitude;
                     const customerLng = position.coords.longitude;
 
-                    // Pindahkan posisi peta dan marker tepat ke lokasi GPS pembeli
                     map.setView([customerLat, customerLng], 16);
                     markerKurir.setLatLng([customerLat, customerLng]);
                     
-                    // Update ongkir dan data form
                     updateOngkirDanKoordinat(customerLat, customerLng);
                     
                     btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> Lokasi & Ongkir Terkunci';
@@ -677,14 +772,24 @@ document.addEventListener("DOMContentLoaded", function() {
 // =========================
 document.querySelector("form").addEventListener("submit", function(e) {
 
-    const metode = document.querySelector('input[name="metode_pembayaran"]:checked').value;
+    const metodePembayaran = document.querySelector('input[name="metode_pembayaran"]');
+    const metode = metodePembayaran ? metodePembayaran.value : 'QRIS';
     const jenis = jenisPesanan;
+
+    // PREORDER: wajib pilih jam
+    if (jenis === "preorder") {
+        const jamSelect = document.querySelector("select[name='jam_preorder']");
+        if (!jamSelect || !jamSelect.value) {
+            e.preventDefault();
+            alert("Harap pilih jam pengambilan!");
+            return;
+        }
+    }
 
     // QRIS wajib upload bukti
     if (metode === "QRIS") {
-        const file = document.getElementById("bukti_pembayaran").files.length;
-
-        if (file === 0) {
+        const fileBukti = document.getElementById("bukti_pembayaran");
+        if (fileBukti && fileBukti.files.length === 0) {
             e.preventDefault();
             alert("Upload bukti pembayaran QRIS wajib!");
             return;

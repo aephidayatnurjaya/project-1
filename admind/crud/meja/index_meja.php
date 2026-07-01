@@ -235,21 +235,148 @@ require_once __DIR__ . '/../../middleware/auth.php';
             border-radius:12px;
             font-weight:600;
         }
+/* ==========================================================
+   RESPONSIVE - TABLET
+========================================================== */
+@media (max-width:1024px){
 
-        @media(max-width:768px){
-            .main-content{
-                margin-left:0;
-                padding:15px;
-            }
+    .main-content{
+        margin-left:0;
+        padding:20px;
+    }
 
-            table{
-                min-width:900px;
-            }
+    .page-header{
+        padding:24px;
+    }
 
-            .table-wrapper{
-                overflow-x:auto;
-            }
-        }
+    .page-header h1{
+        font-size:24px;
+    }
+
+    .table-wrapper{
+        overflow-x:auto;
+    }
+
+    table{
+        min-width:900px;
+    }
+
+    .modal-content{
+        width:95%;
+        max-width:480px;
+    }
+
+}
+
+/* ==========================================================
+   RESPONSIVE - MOBILE
+========================================================== */
+@media (max-width:768px){
+
+    .main-content{
+        padding:18px;
+    }
+
+    .page-header{
+        padding:20px;
+    }
+
+    .page-header h1{
+        font-size:22px;
+    }
+
+    .page-header p{
+        font-size:13px;
+    }
+
+    .toolbar{
+        display:flex;
+    }
+
+    .btn-tambah{
+        width:100%;
+        justify-content:center;
+    }
+
+    .qr-thumb{
+        width:60px;
+        height:60px;
+    }
+
+    .url-box{
+        max-width:180px;
+        font-size:13px;
+    }
+
+    .action-group{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .btn-download,
+    .btn-hapus{
+        width:100%;
+        justify-content:center;
+    }
+
+    .modal-content{
+        padding:20px;
+    }
+
+    .modal-content img{
+        max-width:280px;
+    }
+
+}
+
+/* ==========================================================
+   RESPONSIVE - MOBILE KECIL
+========================================================== */
+@media (max-width:576px){
+
+    .main-content{
+        padding:15px;
+    }
+
+    .page-header{
+        padding:18px;
+        border-radius:16px;
+    }
+
+    .page-header h1{
+        font-size:20px;
+    }
+
+    .btn-tambah{
+        padding:11px 16px;
+        font-size:14px;
+    }
+
+    .qr-thumb{
+        width:55px;
+        height:55px;
+    }
+
+    .url-box{
+        max-width:150px;
+        font-size:12px;
+    }
+
+    .modal-content{
+        width:94%;
+        padding:18px;
+    }
+
+    .modal-content img{
+        max-width:220px;
+    }
+
+    .download-large{
+        width:100%;
+        text-align:center;
+    }
+
+}
     </style>
 </head>
 <body>

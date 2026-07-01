@@ -1,5 +1,4 @@
 <?php
-session_start();
 include "koneksi.php";
 require_once __DIR__ . '/../middleware/auth.php';
 

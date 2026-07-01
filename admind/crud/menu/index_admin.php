@@ -76,6 +76,7 @@ $result = mysqli_query($conn, $query);
         border-radius:18px;
         margin-bottom:25px;
         color:white;
+          overflow:hidden;
         box-shadow:0 10px 25px rgba(0,0,0,.12);
         }
 
@@ -103,7 +104,7 @@ $result = mysqli_query($conn, $query);
 }
 
 .summary-card{
-    min-height: 110px;
+    min-height:120px;
 
     padding:24px;
 
@@ -166,22 +167,23 @@ $result = mysqli_query($conn, $query);
 
 
 
-    .toolbar-body{
-        display:flex;
-        justify-content:space-between;
-        align-items:center;
-        gap:20px;
-    }
-
-    .toolbar-left{
-        display:flex;
-        gap:12px;
-        flex-wrap:wrap;
-    }
-
-    .toolbar-right{
-        display:flex;
-    }
+.toolbar-body{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+.toolbar-left{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex:1;
+}
+.toolbar-right{
+    display:flex;
+    flex-shrink:0;
+}
 
     .toolbar input,
     .toolbar select{
@@ -191,10 +193,12 @@ $result = mysqli_query($conn, $query);
         border-radius:12px;
         font-size:14px;
     }
-
-    .toolbar input{
-        width:280px;
-    }
+.toolbar input{
+    flex:2;
+    min-width:260px;
+    max-width:420px;
+    width:100%;
+}
 
     .toolbar input:focus,
     .toolbar select:focus{
@@ -219,6 +223,7 @@ $result = mysqli_query($conn, $query);
         padding:0 20px;
         display:flex;
         align-items:center;
+         white-space:nowrap;
         text-decoration:none;
         background:#8b1e2d;
         color:white;
@@ -235,7 +240,9 @@ $result = mysqli_query($conn, $query);
     .table-wrapper{
         background:white;
         border-radius:20px;
-        overflow:hidden;
+         overflow-x:auto;
+    overflow-y:hidden;
+    width:100%;
         box-shadow:0 8px 25px rgba(0,0,0,.08);
         border-top:5px solid #8b1e2d;
         margin-bottom: 0;
@@ -264,10 +271,18 @@ $result = mysqli_query($conn, $query);
     .col-harga{
         width:140px;
     }
+.col-aksi{
+    width:170px;
 
-    .col-aksi{
-        width:150px;
-    }
+
+}
+
+.nama-menu{
+    color:#111827;
+    font-size:15px;
+    font-weight:505;
+    line-height:1.4;
+}
     .btn {
         padding: 8px 14px;
         border-radius: 8px;
@@ -298,11 +313,11 @@ $result = mysqli_query($conn, $query);
         border-radius:10px;
     }
     
-
-    table {
-        width: 100%;
-        border-collapse: collapse;
-    }
+table{
+    width:100%;
+    min-width:950px;
+    border-collapse:collapse;
+}
         /* Garis kiri tabel */
     th:first-child,
     td:first-child{
@@ -383,6 +398,8 @@ $result = mysqli_query($conn, $query);
             padding:15px 20px;
             font-size:14px;
             color:#6b7280;
+            gap: 15px;
+            flex-wrap: wrap;
         }
 
         .page-btn.disabled{
@@ -395,7 +412,10 @@ $result = mysqli_query($conn, $query);
             display:flex;
             align-items:center;
             gap:8px;
+             flex-wrap:wrap;
         }
+
+
 
         .page-btn,
         .page-number{
@@ -449,7 +469,240 @@ $result = mysqli_query($conn, $query);
             border-radius:10px !important;
             padding:10px 24px !important;
         }
-    </style>
+
+        .showing-info{
+    white-space:nowrap;
+}
+        /* ==========================================
+  /* ==========================================
+   LAPTOP / TABLET BESAR (<=1024px)
+========================================== */
+@media (max-width:1024px){
+
+.main-content{
+    margin-left:0;
+    padding:20px;
+}
+
+.page-header{
+    padding:20px;
+}
+
+.summary-grid{
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:18px;
+}
+
+.summary-card{
+    padding:22px;
+}
+
+.table-wrapper{
+    overflow-x:auto;
+}
+
+table{
+    min-width:950px;
+}
+
+.table-footer{
+    gap:12px;
+}
+
+}
+
+/* ==========================================
+   TABLET (<=768px)
+========================================== */
+
+@media (max-width:768px){
+
+.main-content{
+    margin-left:0;
+    padding:18px;
+}
+
+.page-header{
+    padding:18px;
+}
+
+.page-header h1{
+    font-size:22px;
+}
+
+.page-header p{
+    font-size:13px;
+}
+
+.summary-grid{
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:16px;
+}
+
+.summary-card{
+    padding:18px;
+}
+
+.summary-icon{
+    width:56px;
+    height:56px;
+}
+
+.summary-icon svg{
+    width:24px;
+    height:24px;
+}
+
+.summary-card h3{
+    font-size:24px;
+}
+
+
+.toolbar-left,
+.toolbar-right{
+    width:100%;
+}
+
+
+
+.toolbar-left{
+    display:flex;
+    gap:12px;
+}
+
+.toolbar input{
+    flex:2;
+    min-width:0;
+}
+
+.toolbar select{
+    flex:1;
+    min-width:140px;
+    max-width:none;
+}
+.btn-tambah{
+    justify-content:center;
+}
+
+.table-wrapper{
+    overflow-x:auto;
+}
+
+
+.menu-img{
+    width:60px;
+    height:60px;
+}
+
+.table-footer{
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+}
+
+}
+
+/* ==========================================
+   MOBILE (<=576px)
+========================================== */
+
+@media (max-width:576px){
+
+.main-content{
+    margin-left:0;
+    padding:12px;
+}
+
+.page-header{
+    padding:16px;
+    border-radius:16px;
+}
+
+.page-header h1{
+    font-size:20px;
+}
+
+.page-header p{
+    font-size:12px;
+}
+
+.summary-grid{
+    grid-template-columns:1fr;
+    gap:14px;
+}
+
+.summary-card{
+    padding:18px;
+    gap:14px;
+}
+
+.summary-icon{
+    width:52px;
+    height:52px;
+}
+
+.summary-icon svg{
+    width:22px;
+    height:22px;
+}
+
+.summary-card h3{
+    font-size:22px;
+}
+
+
+.toolbar-left,
+.toolbar-right{
+    width:100%;
+}
+
+
+.toolbar input,
+.toolbar select,
+.btn-tambah{
+    width:100%;
+}
+
+.btn-tambah{
+    justify-content:center;
+}
+
+.table-wrapper{
+    overflow-x:auto;
+}
+
+
+.menu-img{
+    width:55px;
+    height:55px;
+}
+
+td{
+    padding:14px 12px;
+    font-size:13px;
+}
+
+th{
+    padding:16px;
+    font-size:14px;
+}
+
+.table-footer{
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+}
+
+.pagination{
+    justify-content:center;
+}
+
+.swal2-title{
+    font-size:28px !important;
+}
+
+}
+</style>
 </head>
 <body>
 <?php $halaman = "menu"; ?>
@@ -602,8 +855,11 @@ $result = mysqli_query($conn, $query);
                             <span>-</span>
                         <?php } ?>
                     </td>
-                    <td><b><?= htmlspecialchars($row['nama_menu']); ?></b></td>
-                    
+                    <td>
+    <span class="nama-menu">
+        <?= htmlspecialchars($row['nama_menu']); ?>
+    </span>
+</td>
                     <td><?= htmlspecialchars($row['nama_kategori_menu'] ?? 'Tanpa Kategori'); ?></td>
                     
                     <td>
@@ -651,9 +907,9 @@ $result = mysqli_query($conn, $query);
 
 </div>
 
-    </div>
-</div>
-</div>
+
+
+
 <script>
 feather.replace();
 </script>

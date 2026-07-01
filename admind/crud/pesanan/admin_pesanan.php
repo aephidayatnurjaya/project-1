@@ -436,12 +436,333 @@ require_once __DIR__ . '/../../middleware/auth.php';
         #toastContainer { position:fixed; top:20px; right:20px; z-index:99999; }
 
         /* ========================= RESPONSIVE ========================= */
-        @media (max-width:768px){
-            .modal-detail-content { max-height:95vh; padding:16px; }
-            .detail-row { flex-direction:column; gap:5px; }
-            .modal-footer { flex-direction:column; }
-            .modal-footer button { width:100%; }
-        }
+     /* ==========================================================
+   RESPONSIVE - TABLET
+========================================================== */
+@media (max-width:1024px){
+
+    .main-content{
+        margin-left:0;
+        padding:20px;
+    }
+
+    .summary-grid{
+        grid-template-columns:repeat(2,1fr);
+        gap:16px;
+    }
+
+    .summary-card{
+        padding:18px;
+    }
+
+    
+
+
+    .table-wrapper{
+        overflow-x:auto;
+    }
+
+    table{
+        min-width:900px;
+    }
+
+    .modal-detail-content{
+        max-width:95%;
+    }
+
+}
+
+/* ==========================================================
+   RESPONSIVE - MOBILE
+========================================================== */
+@media (max-width:768px){
+
+    .main-content{
+        padding:18px;
+    }
+
+    .page-header{
+        padding:18px;
+    }
+
+    .page-header h1{
+        font-size:22px;
+    }
+
+    .page-header p{
+        font-size:13px;
+    }
+
+    .summary-grid{
+        grid-template-columns:1fr;
+    }
+
+    .summary-card{
+        min-height:auto;
+        padding:16px;
+    }
+
+    table{
+    min-width:900px;
+}
+
+.table-wrapper th{
+    padding:14px 10px;
+    font-size:13px;
+}
+
+.table-wrapper td{
+    padding:12px 10px;
+    font-size:13px;
+}
+
+.nomor-pesanan{
+    font-size:17px;
+}
+
+.nama-pelanggan,
+.total-harga{
+    font-size:14px;
+}
+
+.pelanggan-icon{
+    width:46px;
+    height:46px;
+}
+
+.pelanggan-icon svg{
+    width:20px;
+    height:20px;
+}
+
+.status-badge,
+.tipe-badge,
+.metode-badge{
+    font-size:11px;
+    padding:4px 8px;
+}
+
+.aksi-group{
+    gap:6px;
+}
+
+.aksi-group button,
+.aksi-group a{
+    padding:5px 9px;
+    font-size:11px;
+}
+
+.pagination a{
+    width:34px;
+    height:34px;
+    font-size:13px;
+}
+    .table-footer{
+        flex-direction:column;
+        gap:15px;
+        align-items:flex-start;
+    }
+
+    .filter-bar{
+    flex-direction:column;
+    align-items:stretch;
+}
+
+.filter-group{
+    display:flex;
+    gap:10px;
+    width:100%;
+}
+
+.filter-group input{
+    flex:2;
+    min-width:0;
+}
+
+.filter-group select{
+    flex:1;
+    min-width:0;
+}
+
+
+.table-footer{
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+}
+    /* ===== Modal Detail ===== */
+
+    .modal-detail{
+        padding:12px;
+        align-items:flex-end;
+    }
+
+    .modal-detail-content{
+        width:100%;
+        max-width:none;
+        max-height:94vh;
+        border-radius:18px 18px 0 0;
+    }
+
+    .modal-header-premium{
+        padding:16px;
+    }
+
+    .modal-header-premium h3{
+        font-size:17px;
+    }
+
+    .detail-card{
+        margin:12px;
+        padding:14px;
+    }
+
+    .detail-row{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:6px;
+    }
+
+    .detail-row strong{
+        width:100%;
+        word-break:break-word;
+    }
+
+    .cash-box{
+        padding:12px;
+    }
+
+    .modal-footer{
+        flex-direction:column;
+    }
+
+    .modal-footer button,
+    .btn-invoice,
+    .btn-print{
+        width:100%;
+        margin:0 0 10px;
+    }
+
+    #map-detail{
+        height:220px;
+    }
+
+    #invoiceContainer{
+        width:100% !important;
+        overflow-x:auto;
+    }
+
+}
+
+/* ==========================================================
+   RESPONSIVE - MOBILE KECIL
+========================================================== */
+@media (max-width:576px){
+
+    .main-content{
+        padding:15px;
+    }
+
+    .page-header{
+        border-radius:14px;
+    }
+
+    .summary-card{
+        padding:15px;
+        gap:14px;
+    }
+
+    .summary-icon{
+        width:50px;
+        height:50px;
+    }
+
+    .summary-icon svg{
+        width:24px;
+        height:24px;
+    }
+
+    .summary-card h3{
+        font-size:22px;
+    }
+
+    .summary-card span,
+    .summary-card small{
+        font-size:12px;
+    }
+
+
+.table-wrapper th{
+    padding:12px 8px;
+    font-size:12px;
+}
+
+.table-wrapper td{
+    padding:10px 8px;
+    font-size:12px;
+}
+
+.nomor-pesanan{
+    font-size:15px;
+}
+
+.nama-pelanggan,
+.total-harga{
+    font-size:13px;
+}
+
+.pelanggan-icon{
+    width:40px;
+    height:40px;
+}
+
+.pelanggan-icon svg{
+    width:18px;
+    height:18px;
+}
+
+.status-badge,
+.tipe-badge,
+.metode-badge{
+    font-size:10px;
+    padding:3px 7px;
+}
+
+.aksi-group button,
+.aksi-group a{
+    padding:4px 8px;
+    font-size:10px;
+}
+
+.pagination a{
+    width:32px;
+    height:32px;
+    font-size:12px;
+}
+
+
+.pagination{
+    justify-content:center;
+}
+
+    /* Modal Bukti */
+
+    .modal{
+        padding-top:40px;
+    }
+
+    .modal-content{
+        width:94%;
+        max-width:none;
+    }
+
+    .close-modal{
+        right:18px;
+        top:10px;
+        font-size:34px;
+    }
+
+}
     </style>
 </head>
 <body>
@@ -485,7 +806,7 @@ $count_preorder  = getCountPreorder($conn);
 
     <!-- ========================= SUMMARY CARDS ========================= -->
     <div class="summary-grid">
-        <div class="summary-card">
+        <div class="summary-card total-card">
             <div class="summary-icon"><i data-feather="clock"></i></div>
             <div>
                 <span>Menunggu Bayar</span>

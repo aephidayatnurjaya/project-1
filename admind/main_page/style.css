@@ -488,15 +488,243 @@ tbody tr:hover {
 /* =========================
    RESPONSIVE
 ========================= */
+/* ===================================================
+   TABLET (<=1024px)
+=================================================== */
+
+@media (max-width: 1024px) {
+  .main-content {
+    margin-left: 0;
+    padding: 20px;
+  }
+
+  .navbar {
+    padding: 18px 20px;
+  }
+
+  .navbar-left h2 {
+    font-size: 22px;
+  }
+
+  .summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .summary-card {
+    padding: 20px;
+  }
+
+  .chart-box {
+    height: 320px;
+  }
+
+  .table-box {
+    overflow-x: auto;
+  }
+
+  .table-box table {
+    min-width: 800px;
+  }
+}
+
+/* ===================================================
+   TABLET PORTRAIT (<=768px)
+=================================================== */
+/* ===================================================
+   TABLET (<=1024px)
+=================================================== */
+
+@media (max-width: 1024px) {
+  .main-content {
+    margin-left: 0;
+    padding: 20px;
+  }
+
+  .navbar {
+    padding: 18px 20px;
+  }
+
+  .navbar-left h2 {
+    font-size: 22px;
+  }
+
+  .summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .summary-card {
+    padding: 20px;
+  }
+
+  .chart-box {
+    height: 320px;
+  }
+
+  .table-box {
+    overflow-x: auto;
+  }
+
+  .table-box table {
+    min-width: 800px;
+  }
+}
+
+/* ===================================================
+   TABLET PORTRAIT (<=768px)
+=================================================== */
 
 @media (max-width: 768px) {
   .main-content {
     margin-left: 0;
-
     padding: 15px;
   }
 
-  .cards {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .navbar-right {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .navbar-left h2 {
+    font-size: 22px;
+  }
+
+  .navbar-left p {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .summary-grid {
     grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .summary-card {
+    min-height: auto;
+  }
+
+  .summary-card h3 {
+    font-size: 24px;
+  }
+
+  .summary-icon {
+    width: 58px;
+    height: 58px;
+  }
+
+  .chart-box {
+    height: 300px;
+    padding: 18px;
+  }
+
+  .table-title {
+    font-size: 18px;
+  }
+
+  .table-box {
+    overflow-x: auto;
+  }
+
+  .table-box table {
+    min-width: 750px;
+  }
+}
+
+/* ===================================================
+   MOBILE (<=576px)
+=================================================== */
+
+@media (max-width: 576px) {
+  .main-content {
+    padding: 12px;
+  }
+
+  .navbar {
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .navbar-left h2 {
+    font-size: 20px;
+  }
+
+  .navbar-left p {
+    font-size: 12px;
+  }
+
+  #profile-btn {
+    font-size: 14px;
+  }
+
+  .summary-card {
+    padding: 16px;
+    gap: 12px;
+    border-radius: 16px;
+  }
+
+  .summary-icon {
+    width: 50px;
+    height: 50px;
+  }
+
+  .summary-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .summary-card h3 {
+    font-size: 22px;
+  }
+
+  .summary-card small {
+    font-size: 12px;
+  }
+
+  .chart-box {
+    height: 260px;
+    padding: 15px;
+    border-radius: 16px;
+  }
+
+  .table-title {
+    font-size: 17px;
+  }
+
+  .pelanggan-box {
+    gap: 10px;
+  }
+
+  .pelanggan-icon {
+    width: 45px;
+    height: 45px;
+  }
+
+  .nomor-pesanan {
+    font-size: 15px;
+  }
+
+  .nama-pelanggan {
+    font-size: 14px;
+  }
+
+  .status-badge,
+  .tipe-badge,
+  .metode-badge {
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+
+  .table-box {
+    border-radius: 16px;
+    overflow-x: auto;
+  }
+
+  .table-box table {
+    min-width: 700px;
   }
 }

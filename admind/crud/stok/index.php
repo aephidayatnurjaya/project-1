@@ -42,9 +42,13 @@ $tersediaPct = $total ? ($tersedia / $total) * 100 : 0;
 $menipisPct = $total ? ($menipis / $total) * 100 : 0;
 $habisPct = $total ? ($habis / $total) * 100 : 0;
 
+function renderStokTable($conn)
+{
 
+    
+    ?>
+  <?php  }
 ?>
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -235,7 +239,7 @@ $habisPct = $total ? ($habis / $total) * 100 : 0;
 <!-- FORM UPDATE STOK -->
 <form action="update_stok.php" method="POST">
 
-    <div class="table-wrapper">
+    <div class="table-wrapper" id="stok-table">
 
         <table>
 
@@ -255,13 +259,57 @@ $habisPct = $total ? ($habis / $total) * 100 : 0;
             $search = $_GET['search'] ?? '';
             $status = $_GET['status'] ?? '';
 
-            $sql = "SELECT * FROM menu ";
+            // Pagination
+            $perPage = 10;
+            $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
 
+            $where = [];
+
+            if ($search != "") {
+                $search = mysqli_real_escape_string($conn, $search);
+                $where[] = "nama_menu LIKE '%$search%'";
+            }
+
+            if ($status != "") {
+                $status = mysqli_real_escape_string($conn, $status);
+                $where[] = "status = '$status'";
+            }
+
+            $whereSql = "";
+
+            if (!empty($where)) {
+                $whereSql = "WHERE " . implode(" AND ", $where);
+            }
+
+            // Total data
+            $totalData = mysqli_fetch_assoc(mysqli_query($conn, "
+                SELECT COUNT(*) AS total
+                FROM menu
+                $whereSql
+            "))['total'];
+
+            $totalPage = max(1, ceil($totalData / $perPage));
+
+            if ($page > $totalPage) $page = $totalPage;
+            if ($page < 1) $page = 1;
+
+            $offset = ($page - 1) * $perPage;
+
+            $startData = ($totalData == 0) ? 0 : $offset + 1;
+            $endData = min($offset + $perPage, $totalData);
+
+            // Data menu
+            $sql = "
+            SELECT *
+            FROM menu
+            $whereSql
+            ORDER BY nama_menu ASC
+            LIMIT $perPage OFFSET $offset
+            ";
 
             $data = mysqli_query($conn, $sql);
 
-            $no = 1;
-
+            $no = $offset + 1;
             while ($row = mysqli_fetch_array($data)) {
 
                 if ($row['stok'] == 0) {
@@ -334,20 +382,45 @@ $habisPct = $total ? ($habis / $total) * 100 : 0;
         </table>
 
     </div>
+    
 
-    <div class="table-footer">
+<div class="table-footer">
 
-        <span>
-            Kelola dan perbarui stok menu restoran secara real-time.
-        </span>
+    <div class="showing-info">
+        Menampilkan <?= $startData ?> - <?= $endData ?>
+        dari <?= $totalData ?> menu
+    </div>
 
-        <button type="submit" class="btn-update">
-            <i data-feather="save"></i>
-            Update Semua Stok
-        </button>
+    <div class="pagination">
+
+        
+            <a href="?page=<?= $page - 1 ?>&search=<?= urlencode($search) ?>&status=<?= urlencode($status) ?>#stok-table"
+   class="page-btn <?= ($page <= 1) ? 'disabled' : '' ?>">
+    <i data-feather="chevron-left"></i>
+</a>
+
+<span class="page-number active">
+    <?= $page ?>
+</span>
+
+<a href="?page=<?= $page + 1 ?>&search=<?= urlencode($search) ?>&status=<?= urlencode($status) ?>#stok-table"
+   class="page-btn <?= ($page >= $totalPage) ? 'disabled' : '' ?>">
+    <i data-feather="chevron-right"></i>
+</a>
 
     </div>
 
+</div>
+
+<div class="table-action">
+
+    <button type="submit" class="btn-update">
+        <i data-feather="save"></i>
+        Update Semua Stok
+    </button>
+
+</div>
+</div>
 </form>
 
 </div>

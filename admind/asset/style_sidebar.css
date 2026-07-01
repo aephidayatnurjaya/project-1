@@ -104,3 +104,158 @@
   width: 20px;
   height: 20px;
 }
+
+/* =========================
+   RESPONSIVE SIDEBAR
+========================= */
+/* ==========================
+   TABLET
+========================== */
+
+@media (max-width: 1024px) {
+  .sidebar {
+    position: relative;
+
+    width: auto;
+
+    height: auto;
+
+    margin: 20px;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+  }
+
+  .logo {
+    height: 75px;
+  }
+
+  .menu {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 12px;
+
+    padding: 18px;
+  }
+
+  .menu li {
+    margin: 0;
+  }
+
+  .menu li a {
+    justify-content: center;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    padding: 16px 10px;
+
+    text-align: center;
+  }
+
+  .menu svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .menu li a span {
+    font-size: 14px;
+  }
+}
+
+/* ==========================
+   MOBILE
+========================== */
+
+@media (max-width: 768px) {
+  .sidebar {
+    margin: 15px;
+
+    border-radius: 18px;
+  }
+  .menu {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .menu li {
+    margin: 0;
+  }
+
+  .menu li a {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 4px;
+    padding: 8px 6px;
+
+    border-radius: 10px;
+  }
+
+  .menu svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .menu li a span {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .logo {
+    height: 65px;
+
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .sidebar {
+    position: relative;
+    width: auto;
+    height: auto;
+
+    margin: 15px;
+    border-radius: 18px;
+
+    overflow: hidden;
+  }
+
+  .logo {
+    height: 70px;
+  }
+  .menu {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .menu li a {
+    padding: 8px 6px;
+    gap: 4px;
+  }
+
+  .menu svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .menu li a span {
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .main-content {
+    margin-left: 0;
+
+    padding: 15px;
+  }
+}

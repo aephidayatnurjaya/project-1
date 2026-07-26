@@ -1,5 +1,5 @@
 <?php
-session_start();
+
 include "koneksi.php";
 require_once __DIR__ . '/../middleware/auth.php';
 
@@ -95,6 +95,113 @@ input{
     margin-left:15px;
 }
 
+/* ==========================================
+   LAPTOP / TABLET BESAR (<=1024px)
+========================================== */
+
+@media (max-width:1024px){
+
+    .container{
+        max-width:90%;
+        margin:30px auto;
+        padding:28px;
+    }
+
+}
+
+/* ==========================================
+   TABLET (<=768px)
+========================================== */
+
+@media (max-width:768px){
+
+    .container{
+        width:92%;
+        margin:25px auto;
+        padding:24px;
+        border-radius:18px;
+    }
+
+    h2{
+        font-size:26px;
+        margin-bottom:22px;
+    }
+
+    input{
+        padding:13px;
+        font-size:15px;
+    }
+
+    .btn-save{
+        width:100%;
+        padding:14px;
+        margin-bottom:14px;
+        font-size:15px;
+    }
+
+    .btn-back{
+        display:block;
+        margin-left:0;
+        text-align:center;
+        margin-top:5px;
+    }
+
+}
+
+/* ==========================================
+   MOBILE (<=576px)
+========================================== */
+
+@media (max-width:576px){
+
+    body{
+        padding:15px;
+    }
+
+    .container{
+        width:100%;
+        margin:10px auto;
+        padding:20px;
+        border-radius:16px;
+    }
+
+    h2{
+        font-size:22px;
+        text-align:center;
+        margin-bottom:20px;
+    }
+
+    .form-group{
+        margin-bottom:18px;
+    }
+
+    label{
+        font-size:14px;
+    }
+
+    input{
+        padding:12px;
+        font-size:14px;
+        border-radius:10px;
+    }
+
+    .btn-save{
+        width:100%;
+        padding:13px;
+        font-size:14px;
+        border-radius:10px;
+        margin-bottom:12px;
+    }
+
+    .btn-back{
+        display:block;
+        width:100%;
+        text-align:center;
+        margin:0;
+        font-size:14px;
+    }
+
+}
 </style>
 </head>
 <body>

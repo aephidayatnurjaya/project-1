@@ -265,6 +265,179 @@ body{
     background:#f5f5f5;
 }
 
+/* ==========================================
+   LAPTOP / TABLET BESAR (<=1024px)
+========================================== */
+@media (max-width:1024px){
+
+.main-content{
+    margin-left:0;
+    padding:20px;
+}
+
+.navbar{
+    gap:20px;
+}
+
+.profile-header,
+.profile-card{
+    max-width:100%;
+}
+
+.profile-header{
+    padding:30px;
+}
+
+.profile-card{
+    padding:25px;
+}
+
+}
+
+/* ==========================================
+   TABLET (<=768px)
+========================================== */
+@media (max-width:768px){
+
+.main-content{
+    padding:18px;
+}
+
+.navbar{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:18px;
+}
+
+.navbar-right{
+    width:100%;
+}
+
+.profile{
+    width:100%;
+}
+
+#profile-btn{
+    width:100%;
+    justify-content:space-between;
+}
+
+.profile-menu{
+    width:100%;
+    top:65px;
+}
+
+.profile-header{
+    flex-direction:column;
+    text-align:center;
+    padding:28px;
+    gap:20px;
+}
+
+.profile-avatar{
+    width:100px;
+    height:100px;
+}
+
+.profile-avatar i{
+    width:46px;
+    height:46px;
+}
+
+.profile-info h2{
+    font-size:26px;
+}
+
+.profile-card{
+    padding:22px;
+}
+
+.card-header{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:16px;
+}
+
+.btn-edit{
+    width:100%;
+    justify-content:center;
+}
+
+}
+
+/* ==========================================
+   MOBILE (<=576px)
+========================================== */
+@media (max-width:576px){
+
+.main-content{
+    padding:12px;
+}
+
+.navbar-left h2{
+    font-size:26px;
+}
+
+.navbar-left p{
+    font-size:13px;
+}
+
+.profile-header{
+    padding:22px 18px;
+    border-radius:18px;
+}
+
+.profile-avatar{
+    width:85px;
+    height:85px;
+}
+
+.profile-avatar i{
+    width:40px;
+    height:40px;
+}
+
+.profile-info h2{
+    font-size:22px;
+}
+
+.profile-info p{
+    font-size:13px;
+}
+
+.profile-card{
+    padding:18px;
+    border-radius:18px;
+}
+
+.card-header h3{
+    font-size:20px;
+}
+
+.form-group label{
+    font-size:14px;
+}
+
+.form-group input{
+    padding:12px;
+    font-size:14px;
+}
+
+.btn-edit{
+    width:100%;
+    padding:12px;
+    justify-content:center;
+}
+
+#profile-btn{
+    padding:12px 14px;
+}
+
+.profile-menu{
+    width:100%;
+}
+
+}
 </style>
 
 </head>

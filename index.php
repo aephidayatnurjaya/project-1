@@ -40,7 +40,7 @@ $is_logged_in = (isset($_SESSION['role']) && $_SESSION['role'] == 'pelanggan');
       <?php if ($is_logged_in): ?>
         <li><a href="login/logout.php" style="color: #ff4d4d; font-weight: bold;">Logout</a></li>
       <?php else: ?>
-        <li><a href="login/index.php">Login Admin</a></li>
+        <li><a href="login/index.php">Login</a></li>
       <?php endif; ?>
 
     </ul>

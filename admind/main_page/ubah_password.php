@@ -163,6 +163,136 @@ body{
     opacity:.9;
 }
 
+/* ==========================================
+   LAPTOP / TABLET BESAR (<=1024px)
+========================================== */
+@media (max-width:1024px){
+
+.main-content{
+    margin-left:0;
+    padding:20px;
+}
+
+.navbar{
+    gap:20px;
+}
+
+.password-card{
+    max-width:100%;
+    padding:25px;
+}
+
+}
+
+/* ==========================================
+   TABLET (<=768px)
+========================================== */
+@media (max-width:768px){
+
+.main-content{
+    padding:18px;
+}
+
+.navbar{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:18px;
+}
+
+.navbar-right{
+    width:100%;
+}
+
+.profile{
+    width:100%;
+}
+
+#profile-btn{
+    width:100%;
+    justify-content:space-between;
+}
+
+.profile-menu{
+    width:100%;
+    top:65px;
+}
+
+.password-card{
+    padding:22px;
+}
+
+.password-card h2{
+    font-size:24px;
+}
+
+.btn-save{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+}
+
+/* ==========================================
+   MOBILE (<=576px)
+========================================== */
+@media (max-width:576px){
+
+.main-content{
+    padding:12px;
+}
+
+.navbar-left h2{
+    font-size:26px;
+}
+
+.navbar-left p{
+    font-size:13px;
+}
+
+.password-card{
+    padding:18px;
+    border-radius:18px;
+}
+
+.password-card h2{
+    font-size:20px;
+    margin-bottom:20px;
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+.form-group label{
+    font-size:14px;
+}
+
+.form-group input{
+    padding:13px;
+    font-size:14px;
+}
+
+.btn-save{
+    width:100%;
+    padding:13px;
+    justify-content:center;
+    font-size:14px;
+}
+
+#profile-btn{
+    width:100%;
+    padding:12px 14px;
+    justify-content:space-between;
+}
+
+.profile-menu{
+    width:100%;
+}
+
+}
+
 </style>
 </head>
 <body>

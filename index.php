@@ -1,4 +1,4 @@
-<?php
+git remote add origin https://github.com/aephidayatnurjaya/project-1.git<?php
 // Mengatur agar session cookie bertahan lama di browser (contoh: 30 hari)
 // Mengatur agar session cookie bertahan lama (30 hari)
 $waktu_session = 2592000; 
